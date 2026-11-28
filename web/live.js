@@ -184,7 +184,7 @@
     FEED.length = 0;
     if (!gcIds.length) return;
     const [{ data: rows }, { data: myVotes }] = await Promise.all([
-      sb.from('proofs').select('id, user_id, day, status, value, source, storage_path, ai_confidence, ai_verdict, taken_at, challenges(title, unit), profiles(username)')
+      sb.from('proofs').select('id, user_id, day, status, value, source, storage_path, ai_confidence, ai_verdict, taken_at, challenges(title, unit), profiles!proofs_user_id_fkey(username)')
         .in('challenge_id', gcIds).order('taken_at', { ascending: false }).limit(20),
       sb.from('proof_votes').select('proof_id, approve').eq('voter_id', uid),
     ]);
@@ -310,30 +310,57 @@
   }
 
   async function createChallenge() {
-    const src = checked('src').dataset.val;
+    const template = document.querySelector('[data-template].selected')?.dataset.template || 'custom';
+    const src = checked('src')?.dataset.val || 'photo';
+    const title = $('#cTitle').value.trim();
+    const targetOn = !$('#goalTargetField').hidden;
+    const target = targetOn ? Number($('#goalTarget').value) : null;
+    const unit = targetOn ? $('#goalUnit').value : null;
+    const rule = $('#goalRule').value.trim();
+    if (!title || !rule || (targetOn && (!Number.isFinite(target) || target <= 0))) {
+      toast('Renseigne le nom, la preuve et une cible valide.');
+      return;
+    }
     const who = $('#forWho') ? checked('who')?.dataset.val : 'solo';
     const body = {
-      action: 'create',
-      mode: who && who !== 'solo' ? 'group' : 'solo',
-      group_id: who && who !== 'solo' ? who : null,
-      title: $('#cTitle').value.trim(),
-      proof_source: src,
+      action: 'create', mode: who && who !== 'solo' ? 'group' : 'solo',
+      group_id: who && who !== 'solo' ? who : null, title,
+      proof_source: src, proof_rule: rule, target_value: target, unit,
       stake_cents: Number(checked('stake').dataset.val) * 100,
       days: Number(checked('dur').dataset.val),
     };
-    if (src === 'strava') {
-      const km = parseInt(checked('km').textContent, 10);
-      Object.assign(body, { proof_rule: `${km} km de course minimum`, target_value: km, unit: 'km' });
-    } else if (src === 'health') {
-      const steps = Number(checked('steps').textContent.replace(/\s/g, ''));
-      Object.assign(body, { proof_rule: `le compteur de pas du téléphone, au moins ${steps.toLocaleString('fr-FR')} pas aujourd'hui`, target_value: steps, unit: 'pas' });
-    } else {
-      Object.assign(body, { proof_rule: checked('rule').textContent.toLowerCase(), target_value: null, unit: null });
-    }
     await call('challenge', body);
     await refresh('home');
     toast(body.mode === 'group' ? 'Défi créé. Lance-le quand ton groupe a rejoint.' : 'Défi lancé. Première preuve aujourd\'hui.');
   }
+
+  function selectGoalTemplate(t) {
+    const defs = {
+      run: ['Course à pied','strava',true,5,'km','Distance par jour','Une course synchronisée depuis Strava'],
+      gym: ['Musculation / salle','photo',false,1,'pages','Cible','Photo de toi dans une salle de sport avec un équipement visible'],
+      screen: ['Temps d’écran','photo',true,120,'min','Temps maximum par jour','Capture du rapport Temps d’écran de l’iPhone montrant la durée totale'],
+      water: ['Consommation d’eau','photo',true,8,'verres','Verres par jour','Photo des verres d’eau consommés dans la journée; l’IA en compte le nombre'],
+      wake: ['Réveil','photo',false,1,'pages','Cible','Photo de toi face au miroir de la salle de bain dès ton réveil'],
+      custom: ['','photo',true,1,'pages','Cible personnalisée','Décris la preuve attendue'],
+    };
+    const [title,src,hasTarget,target,unit,label,rule]=defs[t];
+    if (t === 'screen') fileInput.removeAttribute('capture'); else fileInput.setAttribute('capture','environment');
+    $$('[data-template]').forEach(b=>b.classList.toggle('selected',b.dataset.template===t));
+    $('#cTitle').value=title;
+    $('#goalSourceField').hidden=t!=='custom';
+    $('#goalTargetField').hidden=!hasTarget;
+    $('#goalTargetLabel').textContent=label;
+    $('#goalTarget').value=target;
+    $('#goalUnit').value=unit;
+    $('#goalRule').value=rule;
+    $('#goalHint').textContent=t==='screen'?'La PWA ne lit pas Screen Time directement : importe une capture du rapport iPhone comme preuve.':t==='water'?'Prends une photo où les verres consommés sont visibles ensemble.':'';
+    const radio=$(`[data-group="src"] [data-val="${src}"]`);
+    if(radio) { $$('[data-group="src"] [role="radio"]').forEach(x=>x.setAttribute('aria-checked',String(x===radio))); }
+  }
+  document.addEventListener('click',e=>{
+    const t=e.target.closest('[data-template]');
+    if(t){e.preventDefault();selectGoalTemplate(t.dataset.template);}
+  });
 
   // Redéfinitions : actives seulement une fois connecté
   const demo = { castVote, renderDetail, shoot, renderWallet };
