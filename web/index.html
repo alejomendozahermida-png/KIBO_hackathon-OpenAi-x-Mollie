@@ -1145,13 +1145,13 @@ document.addEventListener('click', e => {
   if (t.id === 'cfYes') {
     $('#confirm').close();
     const src = checked('src').dataset.val, stake = Number(checked('stake').dataset.val);
-    const extra = src === 'strava' ? { unit: 'km', value: 0, target: parseInt(checked('km').textContent, 10), rule: `${checked('km').textContent} minimum` }
-      : src === 'health' ? { unit: 'pas', value: 0, target: Number(checked('steps').textContent.replace(/\s/g, '')), rule: `${checked('steps').textContent} pas dans la journée` }
-      : { rule: checked('rule').textContent.toLowerCase() };
-    OBJ.unshift({ id: 'n' + Date.now(), mode: 'solo', color: 'sage', name: $('#cTitle').value.trim() || 'Nouvel objectif', src, done: 0, total: Number(checked('dur').dataset.val), stake, status: 'run', today: 'todo', ...extra });
+    const targetOn = !$('#goalTargetField').hidden;
+    const target = targetOn ? Number($('#goalTarget').value) : null;
+    const unit = targetOn ? $('#goalUnit').value : null;
+    const rule = $('#goalRule').value.trim();
+    OBJ.unshift({ id: 'n' + Date.now(), mode: 'solo', color: 'sage', name: $('#cTitle').value.trim() || 'Nouvel objectif', src, done: 0, total: Number(checked('dur').dataset.val), stake, status: 'run', today: 'todo', target, unit, value: 0, rule });
     balance -= stake; stack = ['home']; render(); return show('home');
-  }
-});
+  }});
 
 function castVote(i, val) { FEED[i].vote = val; buzz(20); renderGroup(); }
 let drag = null;
