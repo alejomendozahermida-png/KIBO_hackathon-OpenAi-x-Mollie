@@ -1,6 +1,6 @@
 /* KIBO — service worker : l'app s'ouvre hors ligne.
    Change CACHE à chaque mise en ligne pour que les téléphones récupèrent la nouvelle version. */
-const CACHE = 'kibo-v7-3';
+const CACHE = 'kibo-v7-4';
 const SHELL = [
   './',
   './index.html',
@@ -10,7 +10,7 @@ const SHELL = [
   './icons/icon-maskable-512.png',
   './icons/apple-touch-icon.png'
 ];
-const FONT_HOSTS = ['fonts.googleapis.com', 'fonts.gstatic.com'];
+const FONT_HOSTS = ['fonts.googleapis.com', 'fonts.gstatic.com', 'cdn.jsdelivr.net'];
 
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(SHELL)).then(() => self.skipWaiting()));
@@ -39,7 +39,7 @@ self.addEventListener('fetch', event => {
     return;
   }
 
-  // Polices Google : servies depuis le cache, rafraîchies en arrière-plan.
+  // Polices Google et Motion (jsDelivr) : servies depuis le cache, rafraîchies en arrière-plan.
   if (FONT_HOSTS.includes(url.hostname)) {
     event.respondWith(
       caches.open(CACHE).then(cache => cache.match(request).then(hit => {
