@@ -453,6 +453,64 @@ dialog .btn.ghost{background:rgba(255,255,255,.45);color:var(--ink)}
 
 /* Accueil KIBO — référence visuelle fournie le 28/11/2026 */
 .view[data-v="home"]{background:#fbf5eb;color:#171522}.view[data-v="home"] .scroll{padding:18px 18px 110px;background:#fbf5eb}.view[data-v="home"] .head{display:flex;align-items:center;gap:12px}.view[data-v="home"] .streak{background:#ffcf4a;color:#171522;border-radius:999px;padding:14px 22px;font-weight:700}.home-wallet{margin-left:auto;background:#fff;border-radius:999px;padding:12px 18px;font-weight:700;box-shadow:0 8px 24px #20132a10}.home-wallet small{display:block;color:#777;font-weight:500}.view[data-v="home"] .mrow{margin:22px 0;align-items:center}.view[data-v="home"] .mascot{width:130px;height:130px;border-radius:32px;background:#6427b2}.view[data-v="home"] .bubble{background:#f1e4f5;color:#24133b;border-radius:28px;padding:18px;font:500 17px/1.35 system-ui}.view[data-v="home"] .next{border-radius:30px;padding:22px;background:linear-gradient(135deg,#ff755e,#ff6957);color:#171522;box-shadow:0 12px 28px #371b1618}.view[data-v="home"] .next h2{font-size:32px}.view[data-v="home"] .next .btn{background:#17171c;color:#fff;border-radius:999px;width:100%;min-height:58px;margin-top:18px}.home-objectives{background:#fff;border-radius:28px;padding:8px 18px;margin-top:18px}.home-objectives .trow{padding:14px 0;border-bottom:1px solid #eee7df}.home-objectives .trow:last-child{border:0}.home-collective{display:flex;align-items:center;gap:12px;margin-top:18px;padding:18px;background:#f0def6;color:#512098;border-radius:26px}.home-collective button{background:#d8b5f4;color:#512098;border-radius:999px;padding:12px 16px;font-weight:700}
+/* Accueil KIBO v2 — alignée sur la référence (typo système, cartes plein format) */
+.view[data-v="home"]{font-family:-apple-system,"SF Pro Display","SF Pro Text",system-ui,"Helvetica Neue",sans-serif;letter-spacing:-.01em}
+.view[data-v="home"] h2,.view[data-v="home"] h3,.view[data-v="home"] h4,.view[data-v="home"] strong{font-family:inherit;text-transform:none;font-weight:700;letter-spacing:-.02em;line-height:1.1}
+.view[data-v="home"] .scroll{padding:14px 18px 120px}
+.view[data-v="home"] .head{gap:10px;margin-top:4px}
+.view[data-v="home"] .streak{height:50px;padding:0 20px;border-radius:999px;display:inline-flex;align-items:center;gap:8px;font-size:17px;font-weight:700;color:#171522}
+.view[data-v="home"] .streak svg{width:22px;height:22px}
+.view[data-v="home"] .home-wallet{display:flex;align-items:center;gap:12px;margin-left:auto;height:62px;padding:0 18px 0 16px;border-radius:24px;background:#fff;color:#171522;box-shadow:0 6px 18px #20132a0d}
+.view[data-v="home"] .home-wallet > svg.i{width:26px;height:26px}
+.view[data-v="home"] .home-wallet .hw{font-size:24px;font-weight:700;line-height:1;text-align:left;display:grid;gap:3px}
+.view[data-v="home"] .home-wallet small{font-size:13px;font-weight:500;color:#77726c;letter-spacing:0}
+.view[data-v="home"] .home-wallet .hw-chev{width:18px;height:18px;color:#77726c}
+.view[data-v="home"] .mrow{margin:26px 0 0;align-items:center;position:relative}
+.view[data-v="home"] .mascot{width:124px;height:124px;border-radius:34px;background:#6E10CC;flex-shrink:0;padding:0;overflow:hidden}
+.view[data-v="home"] .mascot svg{width:100%;height:100%;display:block}
+.view[data-v="home"] .mrays{position:absolute;left:108px;top:-8px;width:40px;height:40px;stroke:#6E10CC;stroke-width:3.2;stroke-linecap:round;fill:none;pointer-events:none}
+.view[data-v="home"] .bubble{flex:1;margin-left:14px;background:#EFE3F7;color:#2A1450;border-radius:30px 30px 30px 8px;padding:18px 20px;font:400 18px/1.3 -apple-system,system-ui,sans-serif;box-shadow:none}
+.view[data-v="home"] .bubble strong{display:block;font-size:24px;font-weight:800;letter-spacing:-.02em;margin-bottom:2px}
+.nwrap{position:relative;margin-top:30px}
+.nrays{position:absolute;right:-8px;top:-30px;width:70px;height:70px;stroke:#F7C948;stroke-width:4.5;stroke-linecap:round;fill:none;pointer-events:none;z-index:0}
+.view[data-v="home"] .next{margin-top:0;border-radius:32px;padding:22px 22px 24px;background:#F26B55;color:#171522;box-shadow:none;z-index:1}
+.view[data-v="home"] .next.c-cyan{background:#9EE3EC}
+.view[data-v="home"] .next .nx1{align-items:center;justify-content:space-between;gap:10px}
+.hc-time{display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 14px;border-radius:999px;background:#A9402D;color:#FFE1D8;font-size:17px;font-weight:600;font-variant-numeric:tabular-nums}
+.hc-time svg{width:18px;height:18px}
+.hc-live{display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 14px;border-radius:999px;background:#FBD9D1;color:#171522;font-size:16px;font-weight:600}
+.hc-live::before{content:"";width:10px;height:10px;border-radius:50%;background:#F26B55}
+.view[data-v="home"] .next h3{font-size:50px;margin:26px 0 30px;line-height:1}
+.hprog{display:flex;align-items:flex-end;gap:18px}
+.hprog .track{flex:1;height:12px;border-radius:99px;background:rgba(23,23,28,.16);overflow:hidden;margin-bottom:8px}
+.hprog .track i{display:block;height:100%;background:#17171c;border-radius:99px}
+.hprog .hnum{text-align:right;line-height:1.05;display:grid;gap:2px}
+.hprog .hnum b{font-size:34px;font-weight:700;letter-spacing:-.02em}
+.hprog .hnum small{font-size:15px;font-weight:500;color:#3d2a26}
+.view[data-v="home"] .next .btn{background:#17171c;color:#fff;border-radius:999px;width:100%;height:62px;min-height:62px;margin-top:26px;font-family:inherit;font-size:19px;font-weight:600;text-transform:none;letter-spacing:-.01em;gap:12px}
+.view[data-v="home"] .next .btn svg.i{width:24px;height:24px}
+.view[data-v="home"] .sec{margin:36px 4px 14px}
+.view[data-v="home"] .sec h3{font-size:27px}
+.view[data-v="home"] .sec button{font-size:17px;font-weight:500;color:#67615B;letter-spacing:0}
+.home-objectives{background:#fff;border-radius:30px;padding:6px 20px;margin-top:0;box-shadow:none}
+.home-objectives .trow{display:flex;align-items:center;gap:16px;padding:16px 0;border-top:1px solid #eee7df;font-family:inherit}
+.home-objectives .trow:first-child{border-top:0}
+.home-objectives .trow .sq{width:58px;height:58px;border-radius:18px;background:#F7C948;color:#171522;display:grid;place-items:center;flex-shrink:0}
+.home-objectives .trow .sq svg{width:26px;height:26px;stroke-width:1.8}
+.home-objectives .trow > div{flex:1;min-width:0}
+.home-objectives .trow strong{font-size:19px;font-weight:700;letter-spacing:-.01em;line-height:1.2;display:block}
+.home-objectives .trow small{display:block;font-size:15px;color:#7a736c;margin-top:3px;letter-spacing:0}
+.home-objectives .trow > svg.i{width:18px;height:18px;color:#171522}
+.ring{position:relative;width:60px;height:60px;flex-shrink:0;display:grid;place-items:center}
+.ring svg{position:absolute;inset:0;width:60px;height:60px;transform:rotate(-90deg)}
+.ring b{font-size:17px;font-weight:600;letter-spacing:-.01em}
+.home-collective{display:flex;align-items:center;gap:14px;margin-top:18px;padding:16px 16px 16px 14px;background:#EFE4FB;color:#3B1B73;border-radius:30px}
+.home-collective .trophy{width:62px;height:62px;flex-shrink:0}
+.home-collective > div{flex:1;min-width:0;display:grid;gap:3px}
+.home-collective strong{font-size:19px;font-weight:700;color:#3B1B73;letter-spacing:-.01em}
+.home-collective > div > span{font-size:15px;line-height:1.3;color:#6C3FB0;letter-spacing:0}
+.home-collective button{flex-shrink:0;background:#D9C3F5;color:#3B1B73;border-radius:999px;height:46px;padding:0 20px;font-size:17px;font-weight:700;letter-spacing:-.01em}
+#tabbar:has(.tab[data-tabgo="home"][aria-selected="true"]) .tab[aria-selected="true"]{background:#EADFFC;color:#6427B2}
 </style>
 </head>
 <body>
@@ -485,6 +543,10 @@ dialog .btn.ghost{background:rgba(255,255,255,.45);color:var(--ink)}
   <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
   <symbol id="i-flame" viewBox="0 0 24 24"><path d="M12 21c4 0 7-2.7 7-6.5 0-4-3-6-4-9.5-2 1.5-3 3.5-3 5.5-1-1-1.5-2-1.5-3.5C7.5 9 5 11.5 5 14.5 5 18.3 8 21 12 21Z"/></symbol>
   <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></symbol>
+  <symbol id="i-wallet" viewBox="0 0 24 24"><path d="M4 7.5A2.5 2.5 0 0 1 6.5 5H18a1 1 0 0 1 1 1v2"/><path d="M4 7.5V18a2 2 0 0 0 2 2h13a1 1 0 0 0 1-1v-3"/><path d="M15 12.5h5v3h-5a1.5 1.5 0 0 1 0-3Z"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+  <symbol id="i-shoe" viewBox="0 0 24 24"><path d="M3 15.5c2.2 1.2 4.6 1.4 7 .5l2.4-1 2.6 3.5c1.1 1.5 2.6 1.6 4.6 1.2l2.4-.5v1.8H3z"/><path d="M3 15.5V9.5c0-.6.4-1 1-1h1.8c1.6 0 2.7.6 3.6 1.8l.9 1.2c1 1.2 2.4 2 4 2.2"/><path d="M8 13.5h2.5M10.5 11.5l1.5 1.2"/></symbol>
+  <symbol id="i-steps" viewBox="0 0 24 24"><path d="M7.5 6.5c-1.4 0-2.5 1.4-2.5 3.1 0 1.9 1.4 2.6 1.6 4.4.2 1.6-.6 3.5.6 3.5s1.9-1.7 2.8-2.9c.8-1 .7-2.4.6-3.9-.2-2.4-.8-4.2-2.1-4.2Z"/><path d="M17.5 12.5c-1.4 0-2.5 1.4-2.5 3.1 0 1.9 1.4 2.6 1.6 4.4.2 1.6-.6 3.5.6 3.5s1.9-1.7 2.8-2.9c.8-1 .7-2.4.6-3.9-.2-2.4-.8-4.2-2.1-4.2Z"/></symbol>
 </svg>
 
 <div class="board">
@@ -510,16 +572,26 @@ dialog .btn.ghost{background:rgba(255,255,255,.45);color:var(--ink)}
     <section class="view" data-v="home" data-tab="home" aria-label="Accueil">
       <div class="scroll">
         <div class="head">
-          <span class="streak" aria-label="Série en cours"><svg class="i"><use href="#i-flame"/></svg><span id="streak">9 j</span></span>
+          <span class="streak" aria-label="Série en cours"><svg class="i"><use href="#i-flame"/></svg><span id="streak">9 jours</span></span>
           <span style="flex:1"></span>
-          <button class="home-wallet" data-tabgo="wallet" aria-label="Ouvrir le wallet">▣ &nbsp;1 240<small>KIBO　›</small></button>
+          <button class="home-wallet" data-tabgo="wallet" aria-label="Ouvrir le wallet"><svg class="i"><use href="#i-wallet"/></svg><span class="hw">1 240<small>KIBO</small></span><svg class="i hw-chev"><use href="#i-chev"/></svg></button>
         </div>
         <div class="mrow">
-          <button class="mascot" id="mascot" aria-label="La mascotte KIBO : touche-la pour un conseil"><img data-logo alt=""></button>
+          <button class="mascot" id="mascot" aria-label="La mascotte KIBO : touche-la pour un conseil"><svg viewBox="0 0 1254 1254" aria-hidden="true"><path fill="#FDF6EA" d="M382 470C340 420 320 370 328 300 340 180 430 80 550 30 600 10 600 100 596 160 592 230 580 290 568 340 620 315 660 308 697 308 740 230 800 130 830 95 855 70 900 80 908 180 912 260 880 330 853 375 900 405 940 450 965 490 990 525 1020 535 1060 555 1110 580 1130 620 1125 660 1120 710 1090 750 1040 775 990 800 900 808 860 835 840 850 845 880 848 900 860 980 920 1080 970 1254L190 1254C180 1240 200 1215 222 1220 205 1190 195 1150 200 1110 210 1040 260 1000 295 980 260 950 245 900 247 860 252 800 290 760 325 745 300 730 285 690 280 650 280 600 300 530 382 470Z"/><path fill="#6E10CC" d="M557 558C600 500 650 470 715 470 790 470 840 510 873 558 840 605 790 648 715 648 650 648 600 610 557 558Z"/><circle cx="722" cy="560" r="52" fill="#FDF6EA"/><circle cx="740" cy="557" r="20" fill="#6E10CC"/></svg></button>
+          <svg class="mrays" viewBox="0 0 40 40" aria-hidden="true"><path d="M4 22 12 17M9 8l4 5M19 3v8"/></svg>
           <p class="bubble" id="bubble" aria-live="polite"></p>
         </div>
-        <article class="next" id="next"></article>
-        <div class="sec"><h3>Tes objectifs</h3><button data-go="create">Voir tout　›</button></div><div class="home-objectives donelist" id="later"></div><div class="home-collective"><strong>Défi collectif</strong><span>Atteignons ensemble 1M de pas cette semaine !</span><button data-tabgo="group">Rejoindre</button></div>
+        <div class="nwrap">
+          <svg class="nrays" viewBox="0 0 60 60" aria-hidden="true"><path d="M26 10 34 20M40 6 44 16M50 22 58 25"/></svg>
+          <article class="next" id="next"></article>
+        </div>
+        <div class="sec"><h3>Tes objectifs</h3><button data-go="create">Voir tout ›</button></div>
+        <div class="home-objectives donelist" id="later"></div>
+        <div class="home-collective">
+          <svg class="trophy" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 2v5M14 6l3 3M50 6l-3 3M6 18h4M58 18h-4" stroke="#7B4BD6" stroke-width="2.5" stroke-linecap="round" fill="none"/><path d="M18 12h-6c0 9 4 14 10 15M46 12h6c0 9-4 14-10 15" stroke="#C98A10" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M18 8h28v14c0 9-6 16-14 16S18 31 18 22Z" fill="#F7B52C" stroke="#C98A10" stroke-width="1.5"/><path d="M32 15l2.2 4.5 4.9.7-3.5 3.4.8 4.9L32 26.2l-4.4 2.3.8-4.9-3.5-3.4 4.9-.7z" fill="#FFF3B0"/><rect x="28" y="38" width="8" height="8" fill="#E0A21A"/><rect x="20" y="46" width="24" height="6" rx="2" fill="#F7B52C" stroke="#C98A10" stroke-width="1"/></svg>
+          <div><strong>Défi collectif</strong><span>Atteignons ensemble 1M de pas cette semaine !</span></div>
+          <button data-tabgo="group">Rejoindre</button>
+        </div>
         <div class="sec"><h3>Rempli</h3></div>
         <div class="donelist" id="doneList"></div>
       </div>
@@ -853,25 +925,36 @@ function renderHome() {
   const done = OBJ.filter(o => o.status === 'run' && o.today === 'done');
   const n = todo.length ? [...todo].sort((a, b) => progressOf(a) - progressOf(b))[0] : null;
   const rest = todo.filter(o => o !== n);
-  $('#streak').textContent = `${streak} j`;
-  $('#bubble').textContent = mascotLine(todo.length);
+  $('#streak').textContent = `${streak} jours`;
+  $('#bubble').innerHTML = todo.length ? '<strong>Salut !</strong>On garde le rythme aujourd’hui ?' : esc(mascotLine(0));
   const next = $('#next');
   next.className = 'next ' + (n ? 'c-coral' : 'c-cyan');
   next.innerHTML = n ? heroCard(n) : `<h3>Journée remplie</h3><button class="btn" data-tabgo="group">${icon('team')}Groupe</button>`;
   $('#laterWrap').hidden = !rest.length;
-  $('#later').innerHTML = rest.map(o => `<button class="trow" data-open="${o.id}"><span class="sq" style="background:var(--sun)">${icon(SRC[o.src].icon, 18)}</span><div><strong>${esc(o.name)}</strong><small>${progressText(o)}</small></div>${icon('ur', 18)}</button>`).join('');
+  $('#later').innerHTML = rest.map(o => `<button class="trow" data-open="${o.id}"><span class="sq">${icon(HOME_ICON[o.src], 26)}</span><div><strong>${esc(o.name)}</strong><small>${esc(homeSub(o))}</small></div>${ring(homePct(o))}${icon('chev', 18)}</button>`).join('');
   $('#doneList').innerHTML = done.map(o => `<button class="drow" data-open="${o.id}"><i class="dot" style="background:${C.cyan}"></i><span>${esc(o.name)}</span></button>`).join('') || '<p class="muted" style="padding:16px 0;font-size:15px">Rien encore aujourd\'hui.</p>';
   tick();
 }
 const progressOf = o => o.src === 'photo' ? 0 : o.value / o.target;
 const progressText = o => o.src === 'photo' ? `Photo · jour ${o.done + 1}/${o.total}` : `${SRC[o.src].label} · ${num(o.value, o.unit)} / ${num(o.target, o.unit)} ${o.unit}`;
+const HOME_ICON = { strava: 'shoe', health: 'steps', photo: 'camera' };
+const RING_C = 2 * Math.PI * 26;
+const homePct = o => Math.min(100, Math.round(o.src === 'photo' ? pct(o) : progressOf(o) * 100));
+const homeSub = o => o.src === 'photo'
+  ? `Photo • jour ${o.done + 1}/${o.total}`
+  : `${SRC[o.src].label} • ${num(o.value, o.unit)} / ${num(o.target, o.unit)}${o.unit === 'pas' ? '' : ' ' + o.unit}`;
+const ring = p => `<span class="ring" aria-hidden="true"><svg viewBox="0 0 60 60"><circle cx="30" cy="30" r="26" fill="none" stroke="#F1E6CC" stroke-width="5"/><circle cx="30" cy="30" r="26" fill="none" stroke="#F7C948" stroke-width="5" stroke-linecap="round" stroke-dasharray="${RING_C.toFixed(1)}" stroke-dashoffset="${(RING_C * (1 - p / 100)).toFixed(1)}"/></svg><b>${p}%</b></span>`;
 function heroCard(o) {
-  const action = o.src !== 'strava'
-    ? `<button class="btn" data-photo="${o.id}">${icon('camera')}Prendre la photo</button>`
+  const isPhoto = o.src === 'photo';
+  const action = isPhoto
+    ? `<button class="btn" data-photo="${o.id}">${icon('camera')}Valider ma journée</button>`
     : `<button class="btn" data-sync="${o.id}">${icon('sync')}Synchroniser ${SRC[o.src].label}</button>`;
-  return `<div class="nx1"><span class="chip dark">${icon('history', 14)}<span class="countdown">--:--:--</span></span></div>
+  const prog = isPhoto
+    ? `<div class="hprog"><span class="track"><i style="width:${pct(o)}%"></i></span><span class="hnum"><b>${o.done} / ${o.total}</b><small>jours validés</small></span></div>`
+    : `<div class="hprog"><span class="track"><i style="width:${homePct(o)}%"></i></span><span class="hnum"><b>${num(o.value, o.unit)} / ${num(o.target, o.unit)}</b><small>${o.unit}</small></span></div>`;
+  return `<div class="nx1"><span class="hc-time">${icon('history', 18)}<span class="countdown">--:--:--</span></span><span class="hc-live">En cours</span></div>
     <button class="open" data-open="${o.id}"><h3>${esc(o.name)}</h3></button>
-    ${progressLine(o)}${action}`;
+    ${prog}${action}`;
 }
 const LINES = ['Photo nette, sinon je ne valide pas.', 'Strava se synchronise seul.', 'Des preuves attendent ton vote.', 'Un raté, et ta mise part au pot.'];
 let lineIdx = 0;
