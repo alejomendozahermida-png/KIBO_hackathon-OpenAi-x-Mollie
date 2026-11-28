@@ -2,12 +2,13 @@
 // Variable d'environnement requise : SOLANA_TOKEN_MINT
 
 const MINT_RE = /^[1-9A-HJ-NP-Za-km-z]{32,44}$/;
+const DEFAULT_MINT = "5r8SA7r2mrvJzTCvtT8k4odoWChmwQLFiCa1FKMfpump"; // adresse publique du token KIBO
 
 module.exports = async function handler(req, res) {
   // Cache partagé par le CDN Vercel : 1 appel fournisseur / 20 s pour tous les visiteurs.
   res.setHeader("Cache-Control", "public, s-maxage=20, stale-while-revalidate=40");
 
-  const mint = process.env.SOLANA_TOKEN_MINT;
+  const mint = process.env.SOLANA_TOKEN_MINT || DEFAULT_MINT;
   const fetchedAt = new Date().toISOString();
 
   if (!mint || !MINT_RE.test(mint)) {

@@ -336,7 +336,13 @@
   }
 
   // Redéfinitions : actives seulement une fois connecté
-  const demo = { castVote, renderDetail, shoot };
+  const demo = { castVote, renderDetail, shoot, renderWallet };
+  renderWallet = () => {
+    demo.renderWallet();
+    const chip = $('[data-v="wallet"] .money .m:nth-child(2) .chip');
+    if (chip) chip.hidden = live;
+    if (live) $('#balEur').textContent = eur(balance);
+  };
   castVote = (i, val) => {
     if (!live) return demo.castVote(i, val);
     const p = FEED[i];

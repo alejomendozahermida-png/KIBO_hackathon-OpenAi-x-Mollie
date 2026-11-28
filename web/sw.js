@@ -1,10 +1,11 @@
 /* KIBO — service worker : l'app s'ouvre hors ligne.
    Change CACHE à chaque mise en ligne pour que les téléphones récupèrent la nouvelle version. */
-const CACHE = 'kibo-v8-1';
+const CACHE = 'kibo-v8-2';
 const SHELL = [
   './',
   './index.html',
   './live.js',
+  './market.js',
   './manifest.webmanifest',
   './icons/icon-192.png',
   './icons/icon-512.png',
@@ -52,6 +53,9 @@ self.addEventListener('fetch', event => {
   }
 
   // Fichiers de l'app : le cache d'abord.
+  // API (cours du token) : toujours le réseau, jamais le cache.
+  if (url.origin === self.location.origin && url.pathname.startsWith('/api/')) return;
+
   if (url.origin === self.location.origin) {
     event.respondWith(caches.match(request).then(hit => hit || fetch(request)));
   }
