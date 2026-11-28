@@ -48,7 +48,7 @@ serve(async req => {
   if (status === 'valid' && c.target_value !== null && !meetsTarget(verdict.valeur, Number(c.target_value))) status = 'rejected';
 
   const row = {
-    challenge_id: c.id, user_id: user.id, day, storage_path: path,
+    challenge_id: c.id, user_id: user.id, day, source: c.proof_source, storage_path: path,
     ai_verdict: verdict, ai_confidence: Math.max(0, Math.min(1, Number(verdict.confiance.toFixed(2)))),
     status, taken_at: new Date().toISOString(),
   };
