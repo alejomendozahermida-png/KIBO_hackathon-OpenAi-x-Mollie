@@ -1,0 +1,122 @@
+<!-- ===== Section dashboard token Solana — à coller dans web/index.html ===== -->
+<!-- Place ce bloc où tu veux dans la page (ex. dans un écran/onglet). Aucun build requis. -->
+<style>
+  .sd-wrap { font-family: inherit; color: #e5e7eb; background: #0b0f19; border-radius: 16px; padding: 16px; }
+  .sd-head { display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:8px; }
+  .sd-title { font-size: 20px; font-weight: 700; margin: 0; }
+  .sd-link { font-size: 13px; color: #818cf8; }
+  .sd-warn { margin: 12px 0; padding: 10px 12px; border: 1px solid #a16207; background: #422006; color: #fde68a; border-radius: 10px; font-size: 13px; }
+  .sd-grid { display:grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 8px; margin: 12px 0; }
+  .sd-stat { border: 1px solid #1f2937; border-radius: 12px; padding: 10px; background: #111827; }
+  .sd-label { font-size: 11px; text-transform: uppercase; letter-spacing: .04em; color: #9ca3af; }
+  .sd-value { font-size: 18px; font-weight: 600; margin-top: 4px; }
+  .sd-up { color: #4ade80; } .sd-down { color: #f87171; }
+  .sd-tabs { display:flex; gap:4px; margin: 8px 0; }
+  .sd-tab { border:0; border-radius:8px; padding:4px 12px; background:#1f2937; color:#e5e7eb; cursor:pointer; }
+  .sd-tab.active { background:#4f46e5; }
+  #sd-chart { width:100%; height:340px; }
+  .sd-foot { font-size: 11px; color:#6b7280; margin-top: 10px; }
+</style>
+
+<section class="sd-wrap" id="solana-dashboard">
+  <div class="sd-head">
+    <h2 class="sd-title" id="sd-title">Token Solana</h2>
+    <a class="sd-link" id="sd-link" target="_blank" rel="noreferrer" hidden>Voir sur DEX Screener</a>
+  </div>
+  <div class="sd-warn" id="sd-market-warn" hidden></div>
+  <div class="sd-grid" id="sd-stats"></div>
+  <div class="sd-tabs" id="sd-tabs">
+    <button class="sd-tab" data-i="1m">1m</button>
+    <button class="sd-tab active" data-i="5m">5m</button>
+    <button class="sd-tab" data-i="15m">15m</button>
+  </div>
+  <div class="sd-warn" id="sd-chart-warn" hidden></div>
+  <div id="sd-chart"></div>
+  <div class="sd-foot" id="sd-foot"></div>
+</section>
+
+<script src="https://unpkg.com/lightweight-charts@5.0.0/dist/lightweight-charts.standalone.production.js"></script>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var interval = "5m";
+
+  function usd(n, max) {
+    return n == null ? "—" : Number(n).toLocaleString("en-US", { style: "currency", currency: "USD", maximumFractionDigits: max });
+  }
+  function price(n) { return n == null ? "—" : (n < 0.01 ? "$" + Number(n).toPrecision(4) : usd(n, 4)); }
+  function pct(n) { return n == null ? "—" : (n > 0 ? "+" : "") + Number(n).toFixed(2) + " %"; }
+
+  // textContent partout : les données viennent d'API tierces, jamais d'innerHTML.
+  function stat(label, value, tone) {
+    var d = document.createElement("div"); d.className = "sd-stat";
+    var l = document.createElement("div"); l.className = "sd-label"; l.textContent = label;
+    var v = document.createElement("div"); v.className = "sd-value" + (tone == null ? "" : tone >= 0 ? " sd-up" : " sd-down"); v.textContent = value;
+    d.appendChild(l); d.appendChild(v); return d;
+  }
+
+  function renderMarket(m) {
+    var warn = $("sd-market-warn"), grid = $("sd-stats");
+    grid.textContent = "";
+    if (m.status !== "ok") {
+      warn.hidden = false; warn.textContent = "Données de marché indisponibles : " + (m.reason || "");
+    } else {
+      warn.hidden = true;
+      $("sd-title").textContent = m.token.name + " (" + m.token.symbol + ")";
+      var a = $("sd-link"); a.href = m.pair.url; a.hidden = false; a.textContent = "Voir sur DEX Screener (" + m.pair.dex + ")";
+      var c = m.change || {}, v = m.volume || {};
+      [["Prix", price(m.priceUsd)], ["Variation 24 h", pct(c.h24), c.h24], ["Volume 24 h", usd(v.h24, 0)],
+       ["Liquidité", usd(m.liquidityUsd, 0)], ["FDV", usd(m.fdv, 0)], ["Variation 1 h", pct(c.h1), c.h1],
+       ["Variation 5 min", pct(c.m5), c.m5], ["Volume 1 h", usd(v.h1, 0)]
+      ].forEach(function (s) { grid.appendChild(stat(s[0], s[1], s[2])); });
+    }
+    $("sd-foot").textContent = "Données : DEX Screener (marché), Birdeye (bougies). Mise à jour marché : " +
+      (m.fetchedAt ? new Date(m.fetchedAt).toLocaleTimeString("fr-FR") : "—") +
+      ". Token de test à très faible liquidité : les prix peuvent varier fortement et ne constituent pas une garantie de valeur.";
+  }
+
+  var chart = LightweightCharts.createChart($("sd-chart"), {
+    height: 340,
+    layout: { background: { color: "transparent" }, textColor: "#9ca3af" },
+    grid: { vertLines: { color: "#1f2937" }, horzLines: { color: "#1f2937" } },
+    timeScale: { timeVisible: true, secondsVisible: false }
+  });
+  var candleSeries = chart.addSeries(LightweightCharts.CandlestickSeries, {
+    upColor: "#22c55e", downColor: "#ef4444", borderVisible: false,
+    wickUpColor: "#22c55e", wickDownColor: "#ef4444",
+    priceFormat: { type: "price", precision: 8, minMove: 0.00000001 }
+  });
+  var volSeries = chart.addSeries(LightweightCharts.HistogramSeries, { priceFormat: { type: "volume" }, priceScaleId: "vol" });
+  chart.priceScale("vol").applyOptions({ scaleMargins: { top: 0.8, bottom: 0 } });
+  window.addEventListener("resize", function () { chart.applyOptions({ width: $("sd-chart").clientWidth }); });
+
+  function renderChart(o) {
+    var warn = $("sd-chart-warn");
+    if (o.status !== "ok") { warn.hidden = false; warn.textContent = "Historique indisponible : " + (o.reason || ""); }
+    else { warn.hidden = true; }
+    candleSeries.setData((o.candles || []).map(function (c) { return { time: c.time, open: c.open, high: c.high, low: c.low, close: c.close }; }));
+    volSeries.setData((o.candles || []).map(function (c) { return { time: c.time, value: c.volume, color: c.close >= c.open ? "#22c55e55" : "#ef444455" }; }));
+    chart.timeScale().fitContent();
+  }
+
+  function loadMarket() {
+    fetch("/api/market").then(function (r) { return r.json(); }).then(renderMarket)
+      .catch(function () { renderMarket({ status: "unavailable", reason: "Erreur réseau" }); });
+  }
+  function loadChart() {
+    fetch("/api/ohlcv?interval=" + interval).then(function (r) { return r.json(); }).then(renderChart)
+      .catch(function () { renderChart({ status: "unavailable", reason: "Erreur réseau", candles: [] }); });
+  }
+
+  $("sd-tabs").addEventListener("click", function (e) {
+    var i = e.target && e.target.getAttribute("data-i"); if (!i) return;
+    interval = i;
+    Array.prototype.forEach.call($("sd-tabs").children, function (b) { b.classList.toggle("active", b === e.target); });
+    loadChart();
+  });
+
+  loadMarket(); loadChart();
+  setInterval(loadMarket, 20000);  // marché : 20 s
+  setInterval(loadChart, 30000);   // bougies : 30 s
+})();
+</script>
