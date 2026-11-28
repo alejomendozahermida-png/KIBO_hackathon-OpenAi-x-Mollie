@@ -344,6 +344,7 @@
       custom: ['','photo',true,1,'pages','Cible personnalisée','Décris la preuve attendue'],
     };
     const [title,src,hasTarget,target,unit,label,rule]=defs[t];
+    if (t === 'screen') fileInput.removeAttribute('capture'); else fileInput.setAttribute('capture','environment');
     $$('[data-template]').forEach(b=>b.classList.toggle('selected',b.dataset.template===t));
     $('#cTitle').value=title;
     $('#goalSourceField').hidden=t!=='custom';
