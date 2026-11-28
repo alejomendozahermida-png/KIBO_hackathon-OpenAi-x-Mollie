@@ -450,6 +450,9 @@ dialog .btn.ghost{background:rgba(255,255,255,.45);color:var(--ink)}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
+
+/* Accueil KIBO — référence visuelle fournie le 28/11/2026 */
+.view[data-v="home"]{background:#fbf5eb;color:#171522}.view[data-v="home"] .scroll{padding:18px 18px 110px;background:#fbf5eb}.view[data-v="home"] .head{display:flex;align-items:center;gap:12px}.view[data-v="home"] .streak{background:#ffcf4a;color:#171522;border-radius:999px;padding:14px 22px;font-weight:700}.home-wallet{margin-left:auto;background:#fff;border-radius:999px;padding:12px 18px;font-weight:700;box-shadow:0 8px 24px #20132a10}.home-wallet small{display:block;color:#777;font-weight:500}.view[data-v="home"] .mrow{margin:22px 0;align-items:center}.view[data-v="home"] .mascot{width:130px;height:130px;border-radius:32px;background:#6427b2}.view[data-v="home"] .bubble{background:#f1e4f5;color:#24133b;border-radius:28px;padding:18px;font:500 17px/1.35 system-ui}.view[data-v="home"] .next{border-radius:30px;padding:22px;background:linear-gradient(135deg,#ff755e,#ff6957);color:#171522;box-shadow:0 12px 28px #371b1618}.view[data-v="home"] .next h2{font-size:32px}.view[data-v="home"] .next .btn{background:#17171c;color:#fff;border-radius:999px;width:100%;min-height:58px;margin-top:18px}.home-objectives{background:#fff;border-radius:28px;padding:8px 18px;margin-top:18px}.home-objectives .trow{padding:14px 0;border-bottom:1px solid #eee7df}.home-objectives .trow:last-child{border:0}.home-collective{display:flex;align-items:center;gap:12px;margin-top:18px;padding:18px;background:#f0def6;color:#512098;border-radius:26px}.home-collective button{background:#d8b5f4;color:#512098;border-radius:999px;padding:12px 16px;font-weight:700}
 </style>
 </head>
 <body>
@@ -509,14 +512,14 @@ dialog .btn.ghost{background:rgba(255,255,255,.45);color:var(--ink)}
         <div class="head">
           <span class="streak" aria-label="Série en cours"><svg class="i"><use href="#i-flame"/></svg><span id="streak">9 j</span></span>
           <span style="flex:1"></span>
-          <button class="round" data-go="create" aria-label="Nouvel objectif"><svg class="i"><use href="#i-plus"/></svg></button>
+          <button class="home-wallet" data-tabgo="wallet" aria-label="Ouvrir le wallet">▣ &nbsp;1 240<small>KIBO　›</small></button>
         </div>
         <div class="mrow">
           <button class="mascot" id="mascot" aria-label="La mascotte KIBO : touche-la pour un conseil"><img data-logo alt=""></button>
           <p class="bubble" id="bubble" aria-live="polite"></p>
         </div>
         <article class="next" id="next"></article>
-        <div id="laterWrap"><div class="sec"><h3>Ensuite</h3></div><div class="donelist" id="later"></div></div>
+        <div class="sec"><h3>Tes objectifs</h3><button data-go="create">Voir tout　›</button></div><div class="home-objectives donelist" id="later"></div><div class="home-collective"><strong>Défi collectif</strong><span>Atteignons ensemble 1M de pas cette semaine !</span><button data-tabgo="group">Rejoindre</button></div>
         <div class="sec"><h3>Rempli</h3></div>
         <div class="donelist" id="doneList"></div>
       </div>
