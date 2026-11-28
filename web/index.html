@@ -480,6 +480,8 @@ dialog .btn.ghost{background:rgba(255,255,255,.45);color:var(--ink)}
 .home-collective{gap:12px;margin-top:16px;padding:14px 16px}.home-collective .trophy{font-size:34px;flex:0 0 45px}
 .home-collective .copy{flex:1;min-width:0}.home-collective strong{display:block;font:700 16px system-ui}
 .home-collective span{display:block;font:14px/1.3 system-ui;margin-top:4px}.home-collective button{white-space:nowrap;padding:10px 14px}
+
+.goal-catalog{margin:12px 0 18px}.goal-catalog>.fl{display:block;margin-bottom:10px}.goal-templates{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.goal-template{display:grid;text-align:left;gap:4px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px;min-height:92px}.goal-template.selected{border:2px solid var(--peri);background:color-mix(in srgb,var(--peri) 12%,var(--card))}.goal-template>span{font-size:22px}.goal-template b{font-size:14px}.goal-template small{color:var(--muted);font-size:12px}.goal-target{display:grid;grid-template-columns:1fr 110px;gap:8px}.goal-target .input{margin-top:0}#goalRule{resize:vertical;min-height:70px}
 </style>
 </head>
 <body>
@@ -616,46 +618,45 @@ dialog .btn.ghost{background:rgba(255,255,255,.45);color:var(--ink)}
       <svg class="eyemask" viewBox="0 0 100 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
         <defs><mask id="hole"><rect width="100" height="200" fill="#fff"/><path d="M4 92C28 40 72 40 96 92C72 144 28 144 4 92Z" fill="#000"/></mask></defs>
         <rect width="100" height="200" fill="rgba(17,17,17,.74)" mask="url(#hole)"/>
-        <path d="M4 92C28 40 72 40 96 92C72 144 28 144 4 92Z" fill="none" stroke="#9EE3EC" stroke-width=".8"/>
-      </svg>
-      <div class="cam-top"><button class="round ghost" data-back aria-label="Fermer"><svg class="i"><use href="#i-close"/></svg></button><span id="camTitle"></span><span style="width:44px"></span></div>
-      <p class="cam-rule" id="camRule"></p>
-      <button class="shutter" id="shutter" aria-label="Prendre la photo"></button>
-      <div class="verdict" id="verdict" role="status" aria-live="polite">
-        <div class="grab"></div>
-        <h3>Preuve validée</h3>
-        <div class="conf"><span>Confiance de l'IA</span><b>0,92</b></div>
-        <button class="btn light" id="vDone">Continuer</button>
-      </div>
-    </section>
-
-    <!-- Créer -->
-    <section class="view" data-v="create" aria-label="Nouvel objectif">
+        <path d="M4 92C28 40 72 40 96 92C72 144 28 144 4 92Z" fill="none" stroke="#9    <section class="view" data-v="create" aria-label="Créer un objectif">
       <div class="scroll" style="padding-bottom:140px">
         <div class="head"><button class="round" data-back aria-label="Annuler"><svg class="i"><use href="#i-close"/></svg></button><h2>Nouvel objectif</h2></div>
-        <div class="field"><label for="cTitle">Objectif</label><input class="input" id="cTitle" value="Courir 5 km" autocomplete="off"></div>
-        <div class="field"><span class="fl" id="srcL">Comment on vérifie ?</span>
-          <div class="sources" role="radiogroup" aria-labelledby="srcL" data-group="src">
+        <div class="goal-catalog">
+          <p class="fl">Choisis un modèle</p>
+          <div class="goal-templates">
+            <button type="button" class="goal-template selected" data-template="run"><span>🏃</span><b>Course à pied</b><small>Strava</small></button>
+            <button type="button" class="goal-template" data-template="gym"><span>🏋️</span><b>Musculation</b><small>Photo à la salle</small></button>
+            <button type="button" class="goal-template" data-template="screen"><span>📱</span><b>Temps d’écran</b><small>Capture iPhone</small></button>
+            <button type="button" class="goal-template" data-template="water"><span>💧</span><b>Consommation d’eau</b><small>Photo des verres</small></button>
+            <button type="button" class="goal-template" data-template="wake"><span>🌅</span><b>Réveil</b><small>Photo du matin</small></button>
+            <button type="button" class="goal-template" data-template="custom"><span>＋</span><b>Personnalisé</b><small>Créer mon objectif</small></button>
+          </div>
+        </div>
+        <div class="field"><label for="cTitle">Nom de l’objectif</label><input class="input" id="cTitle" value="Course à pied" autocomplete="off"></div>
+        <div class="field" id="goalSourceField" hidden><span class="fl">Mode de preuve</span>
+          <div class="sources" role="radiogroup" aria-label="Mode de preuve" data-group="src">
             <button class="source" role="radio" aria-checked="false" data-val="photo"><svg class="i"><use href="#i-camera"/></svg><strong>Photo</strong></button>
             <button class="source" role="radio" aria-checked="true" data-val="strava"><svg class="i"><use href="#i-activity"/></svg><strong>Strava</strong></button>
-            <button class="source" role="radio" aria-checked="false" data-val="health"><svg class="i"><use href="#i-heart"/></svg><strong>Santé</strong></button>
-          </div></div>
-        <div class="field" data-for="photo" hidden><span class="fl" id="ruleL">La photo doit montrer</span>
-          <div class="chips" role="radiogroup" aria-labelledby="ruleL" data-group="rule">
-            <button class="pick" role="radio" aria-checked="true">Le livre ouvert</button><button class="pick" role="radio" aria-checked="false">L'assiette</button><button class="pick" role="radio" aria-checked="false">Autre…</button>
-          </div></div>
-        <div class="field" data-for="strava"><span class="fl" id="kmL">Distance minimum par jour</span>
-          <div class="chips" role="radiogroup" aria-labelledby="kmL" data-group="km">
-            <button class="pick" role="radio" aria-checked="false">3 km</button><button class="pick" role="radio" aria-checked="true">5 km</button><button class="pick" role="radio" aria-checked="false">10 km</button>
-          </div></div>
-        <div class="field" data-for="health" hidden><span class="fl" id="stepL">Pas minimum par jour</span>
-          <div class="chips" role="radiogroup" aria-labelledby="stepL" data-group="steps">
-            <button class="pick" role="radio" aria-checked="false">8 000</button><button class="pick" role="radio" aria-checked="true">10 000</button><button class="pick" role="radio" aria-checked="false">12 000</button>
-          </div></div>
+          </div>
+        </div>
+        <div class="field" id="goalTargetField"><label for="goalTarget" id="goalTargetLabel">Distance par jour</label>
+          <div class="goal-target"><input class="input" id="goalTarget" type="number" min="1" step="1" value="5"><select class="input" id="goalUnit" aria-label="Unité de l’objectif"><option value="km">km</option><option value="min">min</option><option value="pages">pages</option><option value="verres">verres</option><option value="pas">pas</option></select></div>
+        </div>
+        <div class="field"><label for="goalRule">Comment prouver cet objectif ?</label><textarea class="input" id="goalRule" rows="2">Une course synchronisée depuis Strava</textarea>
+          <p class="help" id="goalHint"></p></div>
         <div class="field"><span class="fl" id="durL">Durée</span>
           <div class="chips" role="radiogroup" aria-labelledby="durL" data-group="dur">
             <button class="pick" role="radio" aria-checked="false" data-val="7">7 jours</button><button class="pick" role="radio" aria-checked="false" data-val="14">14 jours</button><button class="pick" role="radio" aria-checked="true" data-val="21">21 jours</button><button class="pick" role="radio" aria-checked="false" data-val="30">30 jours</button>
           </div></div>
+        <div class="field"><span class="fl" id="stakeL">Mise</span>
+          <div class="chips" role="radiogroup" aria-labelledby="stakeL" data-group="stake">
+            <button class="pick" role="radio" aria-checked="false" data-val="5">5 €</button><button class="pick" role="radio" aria-checked="false" data-val="10">10 €</button><button class="pick" role="radio" aria-checked="true" data-val="20">20 €</button><button class="pick" role="radio" aria-checked="false" data-val="50">50 €</button>
+          </div><p class="help" id="stakeHelp"></p></div>
+      </div>
+      <div class="dock"><button class="btn cyan" id="launchBtn">Lancer · 20 €</button></div>
+    </section>
+
+    </div></div>
         <div class="field"><span class="fl" id="stakeL">Mise</span>
           <div class="chips" role="radiogroup" aria-labelledby="stakeL" data-group="stake">
             <button class="pick" role="radio" aria-checked="false" data-val="5">5 €</button><button class="pick" role="radio" aria-checked="false" data-val="10">10 €</button><button class="pick" role="radio" aria-checked="true" data-val="20">20 €</button><button class="pick" role="radio" aria-checked="false" data-val="50">50 €</button>
