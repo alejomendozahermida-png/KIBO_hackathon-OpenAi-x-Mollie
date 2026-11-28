@@ -863,7 +863,7 @@ function renderHome() {
 const progressOf = o => o.src === 'photo' ? 0 : o.value / o.target;
 const progressText = o => o.src === 'photo' ? `Photo · jour ${o.done + 1}/${o.total}` : `${SRC[o.src].label} · ${num(o.value, o.unit)} / ${num(o.target, o.unit)} ${o.unit}`;
 function heroCard(o) {
-  const action = o.src === 'photo'
+  const action = o.src !== 'strava'
     ? `<button class="btn" data-photo="${o.id}">${icon('camera')}Prendre la photo</button>`
     : `<button class="btn" data-sync="${o.id}">${icon('sync')}Synchroniser ${SRC[o.src].label}</button>`;
   return `<div class="nx1"><span class="chip dark">${icon('history', 14)}<span class="countdown">--:--:--</span></span></div>
@@ -898,16 +898,17 @@ function renderGroup() {
   $('#revBtn').textContent = `À valider · ${pending}`;
   $('#feed').innerHTML = FEED.map((p, i) => ({ p, i })).filter(({ p }) => feedFilter === 'all' || p.kind === 'review').map(({ p, i }) => post(p, i)).join('');
 }
+const pic = (p, art) => p.img ? `<img src="${p.img}" alt="Photo de ${esc(p.name)}" loading="lazy" style="display:block;width:100%;height:220px;object-fit:cover">` : art;
 function post(p, i) {
   const head = `<div class="ph"><span class="av" style="background:${AV[i % AV.length]}">${p.who}</span><div><strong>${p.name}</strong><small>${esc(p.obj)} · ${p.ago}</small></div></div>`;
   const cheer = `<div class="pf"><button class="cheer" data-cheer="${i}" aria-pressed="${p.mine ? 'true' : 'false'}" aria-label="Encourager ${p.name}">${icon('clap')}<span>${p.cheers + (p.mine ? 1 : 0)}</span></button></div>`;
   if (p.kind === 'review') return `<article class="post review">${head}
-    ${p.vote ? `<div class="media">${photoArt('peri')}</div><p class="voted"><i style="background:${p.vote === 'yes' ? C.cyan : C.coral}"></i>Ton vote : ${p.vote === 'yes' ? 'validée' : 'refusée'}</p>`
+    ${p.vote ? `<div class="media">${pic(p, photoArt('peri'))}</div><p class="voted"><i style="background:${p.vote === 'yes' ? C.cyan : C.coral}"></i>Ton vote : ${p.vote === 'yes' ? 'validée' : 'refusée'}</p>`
       : `<div class="swipe" data-swipe="${i}"><span class="stamp yes">Valider</span><span class="stamp no">Refuser</span>
-          <div class="media">${photoArt('peri')}<div class="stats"><span>IA ${p.conf}</span></div></div><p class="why">${esc(p.why)}</p></div>
+          <div class="media">${pic(p, photoArt('peri'))}<div class="stats"><span>IA ${p.conf}</span></div></div><p class="why">${esc(p.why)}</p></div>
         <div class="vote"><button class="no" data-vote="${i}" data-val="no">Refuser</button><button class="yes" data-vote="${i}" data-val="yes">Valider</button></div>`}</article>`;
   if (p.kind === 'strava') return `<article class="post">${head}<div class="media">${routeArt()}<div class="stats"><span>${p.km}</span><span>${p.time}</span><span>${p.pace}</span></div></div>${cheer}</article>`;
-  if (p.kind === 'photo') return `<article class="post">${head}<div class="media">${photoArt(p.color)}</div>${cheer}</article>`;
+  if (p.kind === 'photo') return `<article class="post">${head}<div class="media">${pic(p, photoArt(p.color))}</div>${cheer}</article>`;
   if (p.kind === 'steps') return `<article class="post">${head}<div class="media"><div class="big c-sun"><b>${p.steps}</b><small>pas</small></div></div>${cheer}</article>`;
   return `<article class="post">${head}<div class="media"><div class="big c-cyan"><b>${esc(p.text)}</b></div></div>${cheer}</article>`;
 }
@@ -1175,5 +1176,7 @@ if ('serviceWorker' in navigator && location.protocol !== 'file:') {
   navigator.serviceWorker.register('sw.js').catch(err => console.warn('Service worker non installé', err));
 }
 </script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="live.js"></script>
 </body>
 </html>

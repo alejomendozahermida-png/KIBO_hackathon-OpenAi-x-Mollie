@@ -1,9 +1,10 @@
 /* KIBO — service worker : l'app s'ouvre hors ligne.
    Change CACHE à chaque mise en ligne pour que les téléphones récupèrent la nouvelle version. */
-const CACHE = 'kibo-v7-4';
+const CACHE = 'kibo-v8-1';
 const SHELL = [
   './',
   './index.html',
+  './live.js',
   './manifest.webmanifest',
   './icons/icon-192.png',
   './icons/icon-512.png',
