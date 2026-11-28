@@ -184,7 +184,7 @@
     FEED.length = 0;
     if (!gcIds.length) return;
     const [{ data: rows }, { data: myVotes }] = await Promise.all([
-      sb.from('proofs').select('id, user_id, day, status, value, source, storage_path, ai_confidence, ai_verdict, taken_at, challenges(title, unit), profiles(username)')
+      sb.from('proofs').select('id, user_id, day, status, value, source, storage_path, ai_confidence, ai_verdict, taken_at, challenges(title, unit), profiles!proofs_user_id_fkey(username)')
         .in('challenge_id', gcIds).order('taken_at', { ascending: false }).limit(20),
       sb.from('proof_votes').select('proof_id, approve').eq('voter_id', uid),
     ]);

@@ -512,7 +512,7 @@ dialog .btn.ghost{background:rgba(255,255,255,.45);color:var(--ink)}
         <div class="head">
           <span class="streak" aria-label="Série en cours"><svg class="i"><use href="#i-flame"/></svg><span id="streak">9 j</span></span>
           <span style="flex:1"></span>
-          <button class="home-wallet" data-tabgo="wallet" aria-label="Ouvrir le wallet">▣ &nbsp;1 240<small>KIBO　›</small></button>
+          <button class="home-wallet" data-tabgo="wallet" aria-label="Ouvrir le wallet">▣ &nbsp;<span id="homeBal">185</span><small>KIBO　›</small></button>
         </div>
         <div class="mrow">
           <button class="mascot" id="mascot" aria-label="La mascotte KIBO : touche-la pour un conseil"><img data-logo alt=""></button>
@@ -857,8 +857,10 @@ function renderHome() {
   $('#bubble').textContent = mascotLine(todo.length);
   const next = $('#next');
   next.className = 'next ' + (n ? 'c-coral' : 'c-cyan');
-  next.innerHTML = n ? heroCard(n) : `<h3>Journée remplie</h3><button class="btn" data-tabgo="group">${icon('team')}Groupe</button>`;
-  $('#laterWrap').hidden = !rest.length;
+  next.innerHTML = n ? heroCard(n) : !OBJ.some(o => o.status === 'run')
+    ? `<h3>Aucun objectif</h3><button class="btn" data-go="create">${icon('plus')}Créer un objectif</button>`
+    : `<h3>Journée remplie</h3><button class="btn" data-tabgo="group">${icon('team')}Groupe</button>`;
+  $('#later').hidden = !rest.length;
   $('#later').innerHTML = rest.map(o => `<button class="trow" data-open="${o.id}"><span class="sq" style="background:var(--sun)">${icon(SRC[o.src].icon, 18)}</span><div><strong>${esc(o.name)}</strong><small>${progressText(o)}</small></div>${icon('ur', 18)}</button>`).join('');
   $('#doneList').innerHTML = done.map(o => `<button class="drow" data-open="${o.id}"><i class="dot" style="background:${C.cyan}"></i><span>${esc(o.name)}</span></button>`).join('') || '<p class="muted" style="padding:16px 0;font-size:15px">Rien encore aujourd\'hui.</p>';
   tick();
@@ -964,6 +966,7 @@ function drawBars() {
 }
 function renderWallet() {
   $('#bal').textContent = balance;
+  $('#homeBal').textContent = balance.toLocaleString('fr-FR');
   $('#balEur').textContent = eur(balance * NOW);
   const live = OBJ.filter(o => o.status === 'run');
   const engaged = live.reduce((s, o) => s + o.stake, 0);
