@@ -379,18 +379,19 @@ dialog .btn.ghost{background:rgba(255,255,255,.45);color:var(--ink)}
 .v-sun .sum div + div{border-top-color:rgba(28,28,30,.15)}
 .tx{display:inline-flex;align-items:center;gap:6px;min-height:44px;font-size:15px;color:var(--ink)}
 
-@media (max-width:860px),(display-mode:standalone){
+@media all{
   :root{--top:max(20px,env(safe-area-inset-top))}
   body{background:var(--bg)}
   .index{display:none}
   .board{padding:0;display:block}
-  .phone{width:100%;height:100dvh;border-radius:0;padding:0;box-shadow:none;background:var(--bg)}
+  .phone{width:100%;max-width:480px;margin:0 auto;height:100dvh;border-radius:0;padding:0;box-shadow:none;background:var(--bg)}
   .screen{border-radius:0}
   .island,.status,.home-ind{display:none}
   .scroll{padding-top:var(--top)}
   .hero,.dpanel{margin-top:calc(-1 * var(--top));padding-top:var(--top)}
   .cam-top{top:var(--top)}
 }
+@media (min-width:520px){.phone{box-shadow:0 0 0 1px var(--line)}}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
@@ -428,18 +429,8 @@ dialog .btn.ghost{background:rgba(255,255,255,.45);color:var(--ink)}
 </svg>
 
 <div class="board">
-  <nav class="index" aria-label="Écrans de la maquette">
-    <h1>KIBO · v7</h1>
-    <p>Fond sombre, panneaux de couleur, titres condensés. Données de démonstration, Mollie en mode test.</p>
-    <ol id="index"></ol>
-    <div class="chips" role="radiogroup" aria-label="Apparence de la maquette" data-group="theme" style="margin-top:16px">
-      <button class="pick" role="radio" aria-checked="true" data-val="auto">Auto</button><button class="pick" role="radio" aria-checked="false" data-val="light">Clair</button><button class="pick" role="radio" aria-checked="false" data-val="dark">Sombre</button>
-    </div>
-  </nav>
 
   <div class="phone"><div class="screen" id="app">
-    <div class="island"></div>
-    <div class="status" aria-hidden="true"><span>9:41</span><span>5G ▮▮▮</span></div>
 
     <!-- Choix du mode -->
     <section class="view v-full v-peri" data-v="onboard" aria-label="Choix du mode">
@@ -672,7 +663,6 @@ dialog .btn.ghost{background:rgba(255,255,255,.45);color:var(--ink)}
       <button class="tab" role="tab" data-tabgo="wallet"><svg class="i"><use href="#i-chart"/></svg>Wallet</button>
       <button class="tab" role="tab" data-tabgo="profile"><svg class="i"><use href="#i-user"/></svg>Profil</button>
     </nav>
-    <div class="home-ind"></div>
   </div></div>
 </div>
 
@@ -1000,7 +990,6 @@ let savedTheme = 'auto';
 try { savedTheme = localStorage.getItem('kibo-theme') || 'auto'; } catch (e) { /* idem */ }
 setTheme(savedTheme);
 $$('img[data-logo]').forEach(i => { i.src = LOGO; });
-$('#index').innerHTML = SCREENS.map(([v, l], i) => `<li><button data-jump="${v}"><span>${String(i + 1).padStart(2, '0')}</span>${l}</button></li>`).join('');
 function rememberOnboarding() {
   try { localStorage.setItem('kibo-onboarded', '1'); } catch (e) { /* stockage indisponible : l'accueil s'affichera de nouveau */ }
 }
