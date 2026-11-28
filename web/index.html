@@ -458,7 +458,8 @@ dialog .btn.ghost{background:rgba(255,255,255,.45);color:var(--ink)}
 .view[data-v="home"] h2,.view[data-v="home"] h3,.view[data-v="home"] h4,.view[data-v="home"] strong{font-family:inherit;text-transform:none;font-weight:700;letter-spacing:-.02em;line-height:1.1}
 .view[data-v="home"] .scroll{padding:14px 18px 120px}
 .view[data-v="home"] .head{gap:10px;margin-top:4px}
-.view[data-v="home"] .streak{height:50px;padding:0 20px;border-radius:999px;display:inline-flex;align-items:center;gap:8px;font-size:17px;font-weight:700;color:#171522}
+.view[data-v="home"] .streak{height:50px;padding:0 20px;border-radius:999px;display:inline-flex;align-items:center;gap:8px;font-family:inherit;font-size:17px;font-weight:700;text-transform:none;letter-spacing:-.01em;color:#171522}
+.view[data-v="home"] .streak span{font:inherit}
 .view[data-v="home"] .streak svg{width:22px;height:22px}
 .view[data-v="home"] .home-wallet{display:flex;align-items:center;gap:12px;margin-left:auto;height:62px;padding:0 18px 0 16px;border-radius:24px;background:#fff;color:#171522;box-shadow:0 6px 18px #20132a0d}
 .view[data-v="home"] .home-wallet > svg.i{width:26px;height:26px}
@@ -480,7 +481,7 @@ dialog .btn.ghost{background:rgba(255,255,255,.45);color:var(--ink)}
 .hc-time svg{width:18px;height:18px}
 .hc-live{display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 14px;border-radius:999px;background:#FBD9D1;color:#171522;font-size:16px;font-weight:600}
 .hc-live::before{content:"";width:10px;height:10px;border-radius:50%;background:#F26B55}
-.view[data-v="home"] .next h3{font-size:50px;margin:26px 0 30px;line-height:1}
+.view[data-v="home"] .next h3{font-size:clamp(34px,11vw,50px);margin:26px 0 30px;line-height:1}
 .hprog{display:flex;align-items:flex-end;gap:18px}
 .hprog .track{flex:1;height:12px;border-radius:99px;background:rgba(23,23,28,.16);overflow:hidden;margin-bottom:8px}
 .hprog .track i{display:block;height:100%;background:#17171c;border-radius:99px}
@@ -511,6 +512,22 @@ dialog .btn.ghost{background:rgba(255,255,255,.45);color:var(--ink)}
 .home-collective > div > span{font-size:15px;line-height:1.3;color:#6C3FB0;letter-spacing:0}
 .home-collective button{flex-shrink:0;background:#D9C3F5;color:#3B1B73;border-radius:999px;height:46px;padding:0 20px;font-size:17px;font-weight:700;letter-spacing:-.01em}
 #tabbar:has(.tab[data-tabgo="home"][aria-selected="true"]) .tab[aria-selected="true"]{background:#EADFFC;color:#6427B2}
+.home-objectives .trow small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media (max-width:420px){
+  .home-objectives{padding:4px 16px}
+  .home-objectives .trow{gap:12px}
+  .home-objectives .trow .sq{width:50px;height:50px;border-radius:16px}
+  .home-objectives .trow .sq svg{width:24px;height:24px}
+  .home-objectives .trow strong{font-size:18px}
+  .home-objectives .trow small{font-size:14px}
+  .ring,.ring svg{width:52px;height:52px}
+  .ring b{font-size:15px}
+  .home-collective{gap:10px;padding:14px 12px}
+  .home-collective .trophy{width:52px;height:52px}
+  .home-collective strong{font-size:17px;white-space:nowrap}
+  .home-collective > div > span{font-size:13.5px}
+  .home-collective button{height:42px;padding:0 15px;font-size:16px}
+}
 </style>
 </head>
 <body>
@@ -585,8 +602,10 @@ dialog .btn.ghost{background:rgba(255,255,255,.45);color:var(--ink)}
           <svg class="nrays" viewBox="0 0 60 60" aria-hidden="true"><path d="M26 10 34 20M40 6 44 16M50 22 58 25"/></svg>
           <article class="next" id="next"></article>
         </div>
-        <div class="sec"><h3>Tes objectifs</h3><button data-go="create">Voir tout ›</button></div>
-        <div class="home-objectives donelist" id="later"></div>
+        <div id="laterWrap">
+          <div class="sec"><h3>Tes objectifs</h3><button data-go="create">Voir tout ›</button></div>
+          <div class="home-objectives donelist" id="later"></div>
+        </div>
         <div class="home-collective">
           <svg class="trophy" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 2v5M14 6l3 3M50 6l-3 3M6 18h4M58 18h-4" stroke="#7B4BD6" stroke-width="2.5" stroke-linecap="round" fill="none"/><path d="M18 12h-6c0 9 4 14 10 15M46 12h6c0 9-4 14-10 15" stroke="#C98A10" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M18 8h28v14c0 9-6 16-14 16S18 31 18 22Z" fill="#F7B52C" stroke="#C98A10" stroke-width="1.5"/><path d="M32 15l2.2 4.5 4.9.7-3.5 3.4.8 4.9L32 26.2l-4.4 2.3.8-4.9-3.5-3.4 4.9-.7z" fill="#FFF3B0"/><rect x="28" y="38" width="8" height="8" fill="#E0A21A"/><rect x="20" y="46" width="24" height="6" rx="2" fill="#F7B52C" stroke="#C98A10" stroke-width="1"/></svg>
           <div><strong>Défi collectif</strong><span>Atteignons ensemble 1M de pas cette semaine !</span></div>
